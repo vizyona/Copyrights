@@ -1,1 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telif Hakları | Kökten</title>
+    <style>
+        body { background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+        .container { max-width: 800px; background-color: #1e1e1e; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        h1 { color: #1E88E5; border-bottom: 2px solid #1E88E5; padding-bottom: 10px; font-size: 1.5em; }
+        h2 { color: #66BB6A; margin-top: 30px; font-size: 1.2em; }
+        .date { font-size: 0.8em; color: #888; margin-bottom: 30px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        #speak-btn { background: #1E88E5; border: none; padding: 10px 20px; color: white; cursor: pointer; border-radius: 5px; font-weight: bold; margin-bottom: 20px; transition: 0.3s; }
+        #speak-btn:hover { background: #1565C0; }
+    </style>
+</head>
+<body>
 
+<div class="container">
+    <button id="speak-btn" onclick="toggleSpeech()">🔊 Sesli Dinle</button>
+    
+    <h1>Kökten TELİF HAKLARI</h1>
+    <p class="date">Son Güncelleme: 17 Haziran 2026</p>
+
+    <h2>1. Fikri Mülkiyet</h2>
+    <p>Platform üzerindeki yazılım, kaynak kodlar, tasarım unsurları, logolar ve grafiklerin tüm hakları Kökten yönetimine aittir. 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunmaktadır.</p>
+
+    <h2>2. Kullanıcı İçerikleri</h2>
+    <p>Kullanıcılar, paylaştıkları içeriklerin telif haklarının kendilerine ait olduğunu veya gerekli izinlere sahip olduklarını kabul ederler. Platform, paylaşılan içerikleri görüntüleme ve teknik işleme hakkına sahiptir.</p>
+
+    <h2>3. İzinsiz Kullanım</h2>
+    <ul>
+        <li>Kaynak kodların kopyalanması, dağıtılması veya değiştirilmesi yasaktır.</li>
+        <li>Platform tasarımının izinsiz başka mecralarda yayınlanması yasaktır.</li>
+        <li>Tersine mühendislik uygulanması kesinlikle yasaktır.</li>
+    </ul>
+
+    <h2>4. İhlal Bildirimi</h2>
+    <p>Telif hakkı ihlali iddialarını ciddiyetle inceliyoruz. Hak ihlali tespit edildiğinde ilgili içerikler ivedilikle yayından kaldırılır.</p>
+</div>
+
+<script>
+    let isSpeaking = false;
+    function toggleSpeech() {
+        const btn = document.getElementById('speak-btn');
+        if (isSpeaking) {
+            window.speechSynthesis.cancel();
+            isSpeaking = false;
+            btn.textContent = "🔊 Sesli Dinle";
+            return;
+        }
+        const text = document.querySelector('.container').innerText.replace("🔊 Sesli Dinle", "");
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'tr-TR';
+        utterance.rate = 1.0;
+        utterance.onend = () => { isSpeaking = false; btn.textContent = "🔊 Sesli Dinle"; };
+        window.speechSynthesis.speak(utterance);
+        isSpeaking = true;
+        btn.textContent = "⏹️ Durdur";
+    }
+</script>
+
+</body>
+</html>
+ 
